@@ -1,0 +1,102 @@
+{
+  "name": "fx-history",
+  "version": "1.0.0",
+  "private": true,
+  "description": "汇见 — 桌面汇率历史转换工具（Electron + React + shadcn/ui + Node.js）",
+  "author": "kevinqpeng",
+  "license": "MIT",
+  "homepage": "https://github.com/kevinqpeng/fx-history#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kevinqpeng/fx-history.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kevinqpeng/fx-history/issues"
+  },
+  "keywords": [
+    "electron",
+    "react",
+    "shadcn-ui",
+    "currency-converter",
+    "exchange-rate",
+    "historical-rates"
+  ],
+  "main": "dist-electron/electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k -n server,web,electron -c blue,green,yellow \"npm run dev:server\" \"npm run dev:web\" \"npm run dev:electron\"",
+    "dev:server": "tsx watch server/index.ts",
+    "dev:web": "vite --port 5173 --strictPort",
+    "dev:electron": "wait-on tcp:5173 tcp:3847 && npm run build:electron && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 FX_API_URL=http://127.0.0.1:3847 electron .",
+    "build:electron": "tsc -p tsconfig.node.json",
+    "build:web": "vite build",
+    "build": "npm run build:web && npm run build:electron",
+    "start": "npm run build && electron .",
+    "pack:mac": "npm run build && electron-builder --mac --arm64",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/albert-sans": "^5.3.0",
+    "@radix-ui/react-popover": "^1.1.14",
+    "@radix-ui/react-tooltip": "^1.2.7",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "date-fns": "^4.1.0",
+    "flag-icons": "^7.5.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-day-picker": "^9.7.0",
+    "react-dom": "^19.1.0",
+    "tailwind-merge": "^3.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.8",
+    "@types/node": "^22.15.29",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^4.5.1",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^36.3.2",
+    "electron-builder": "^26.18.0",
+    "tailwindcss": "^4.1.8",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+    "appId": "com.fxhistory.app",
+    "productName": "汇见",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ],
+    "asar": true,
+    "mac": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "arm64"
+          ]
+        },
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "build/icon.icns",
+      "category": "public.app-category.finance",
+      "identity": null
+    }
+  }
+}

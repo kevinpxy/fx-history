@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ground: #F3F1EA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EAE6DA;
+  --bg-enamel: #1C3B2F;
+  --bg-enamel-hover: #254B3C;
+  --ink-primary: #15251E;
+  --ink-secondary: #43554C;
+  --ink-muted: #53635A;
+  --ink-on-enamel: #F7F5EE;
+  --ink-on-enamel-muted: #B6CCC0;
+  --border-subtle: #DCD7CA;
+  --border-strong: #C6C0B0;
+  --accent-brass: #E9B95B;
+  --accent-brass-ink: #1D1405;
+  --accent-ochre-solid: #965F10;
+  --accent-ochre-ink: #FFFDF8;
+  --accent-brass-text: #835108;
+  --accent-brass-bg: #FBF3E2;
+  --accent-brass-border: #E5CD98;
+  --state-positive: #176B45;
+  --state-positive-on-dark: #7EE0AE;
+  --state-negative: #B83B28;
+  --state-negative-on-dark: #F8B4A6;
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--border-subtle);
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--bg-ground);
+    color: var(--ink-primary);
+    font-family: "Albert Sans Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--bg-enamel);
+    color: var(--ink-on-enamel);
+  }
+
+  input,
+  textarea {
+    caret-color: var(--bg-enamel);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--bg-enamel);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #C7C2B4;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #9FA69E;
+  }
+}
+
+.app-drag {
+  -webkit-app-region: drag;
+}
+
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes stamp-settle {
+  from {
+    transform: translateY(-2px) scale(0.97);
+    opacity: 0.72;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.stamp-transition {
+  transition: background-color 280ms var(--ease-expo-out), color 280ms var(--ease-expo-out), border-color 280ms var(--ease-expo-out), transform 280ms var(--ease-expo-out);
+  animation: stamp-settle 280ms var(--ease-expo-out);
+}
+
+.reticle-glide {
+  transition: transform 260ms var(--ease-expo-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
