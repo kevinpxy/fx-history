@@ -20,6 +20,7 @@
   <img src="https://img.shields.io/badge/TypeScript-5.8-1C3B2F?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-v4-1C3B2F?style=flat-square&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS v4" />
   <img src="https://img.shields.io/badge/macOS-Apple_Silicon-965F10?style=flat-square&logo=apple&logoColor=white" alt="macOS Apple Silicon" />
+  <img src="https://img.shields.io/badge/Windows-x64-965F10?style=flat-square" alt="Windows x64" />
 </p>
 
 <p>
@@ -45,12 +46,17 @@
 前往 [GitHub Releases](https://github.com/kevinqpeng/fx-history/releases/latest) 直接下载最新安装包：
 
 - **macOS (Apple Silicon / M1–M4)**：下载 `fx-history-1.0.0-mac-arm64.dmg`，双击打开并将 `汇见.app` 拖入「应用程序（Applications）」文件夹即可使用（已内嵌 Node.js 后端，无需额外环境）。
+- **Windows (x64)**：下载 `fx-history-1.0.0-win-x64.exe`，双击运行安装向导，可自定义安装目录并创建桌面快捷方式（已内嵌 Node.js 后端，无需额外环境）。
 
-> **macOS 首次打开提示说明**：本开源版本采用本地 Ad-Hoc 签名，暂未购买 Apple 开发者公证。如果从浏览器下载后首次打开提示「无法验证开发者」或「已损坏」，在终端执行以下命令清除下载隔离属性即可正常打开：
+> **首次打开安全提示说明**：本开源版本暂未购买 Apple 开发者公证与 Windows 商业代码签名证书。
 >
-> ```bash
-> xattr -cr /Applications/汇见.app
-> ```
+> - **macOS**：采用本地 Ad-Hoc 签名。若从浏览器下载后首次打开提示「无法验证开发者」或「已损坏」，在终端执行以下命令清除下载隔离属性即可正常打开：
+>
+>   ```bash
+>   xattr -cr /Applications/汇见.app
+>   ```
+>
+> - **Windows**：若 Microsoft Defender SmartScreen 提示「Windows 已保护你的电脑」，点击弹窗中的「更多信息」→「仍要运行」即可完成安装。
 
 ## 界面预览
 
@@ -143,11 +149,12 @@ npm test            # 运行 Node.js 汇率服务与 HTTP 接口单元测试
 npm run build       # 构建前端静态资源与 Electron/Server 编译产物
 npm start           # 构建并直接启动本地 Electron 桌面应用
 npm run pack:mac    # 打包 macOS Apple Silicon (arm64) .app 与 .dmg
+npm run pack:win    # 打包 Windows x64 NSIS 安装包 (.exe)
 ```
 
 > **提示**：若本地 npm 配置了 `ignore-scripts` 或 `allowScripts` 导致 Electron 二进制未自动拉取，可手动执行 `node node_modules/electron/install.js` 完成安装。
 >
-> **本地缓存位置**：开发模式写入项目根目录 `.fx-cache.json`；打包后的 macOS 应用写入 `~/Library/Application Support/汇见/fx-cache.json`。
+> **本地缓存位置**：开发模式写入项目根目录 `.fx-cache.json`；打包后的 macOS 应用写入 `~/Library/Application Support/汇见/fx-cache.json`，Windows 应用写入 `%APPDATA%\汇见\fx-cache.json`。
 
 ## 本地 API 接口
 
@@ -176,7 +183,7 @@ fx-history/
 │   ├── index.css             # 北欧珐琅色板令牌、字形与动效
 │   ├── components/           # 国旗、币种检索、日历选择、走势刻尺与 shadcn/ui
 │   └── lib/                  # API 客户端与数值/日期纯函数
-├── build/icon.icns           # macOS 应用图标
+├── build/                    # 跨平台应用图标（icon.icns / icon.ico）与打包钩子
 ├── docs/                     # README 展示图标与高清界面截图
 └── DESIGN.md                 # 完整设计系统规范与令牌说明
 ```

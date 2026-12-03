@@ -171,4 +171,26 @@ describe('FxService', () => {
       await fxServer.close();
     }
   });
+
+  it('falls back to direct write and cleans up temp file when atomic rename hits Windows EPERM', async () => {
+    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'fx-cache-win-'));
+    const cacheFile = path.join(tmpDir, 'fx-cache.json');
+    const renameSpy = vi.spyOn(fs, 'rename').mockRejectedValueOnce(
+      Object.assign(new Error('operation not permitted'), { code: 'EPERM' }),
+    );
+
+    try {
+      const store = new CacheStore(cacheFile);
+      await store.set('USD:CNY:latest', { rate: 7.25 }, 60_000);
+
+      const reloaded = new CacheStore(cacheFile);
+      expect(await reloaded.getStale<{ rate: number }>('USD:CNY:latest')).toEqual({ rate: 7.25 });
+
+      const files = await fs.readdir(tmpDir);
+      expect(files).toEqual(['fx-cache.json']);
+    } finally {
+      renameSpy.mockRestore();
+      await fs.rm(tmpDir, { recursive: true, force: true });
+    }
+  });
 });

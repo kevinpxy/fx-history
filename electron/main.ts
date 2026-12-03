@@ -24,6 +24,8 @@ async function createMainWindow(): Promise<void> {
     height: 820,
     minWidth: 420,
     minHeight: 660,
+    useContentSize: !isMac,
+    autoHideMenuBar: !isMac,
     title: '汇见 · 汇率历史转换',
     backgroundColor: '#F3F1EA',
     titleBarStyle: isMac ? 'hiddenInset' : 'default',
@@ -36,6 +38,10 @@ async function createMainWindow(): Promise<void> {
       additionalArguments: [`--fx-api-url=${url}`],
     },
   });
+
+  if (!isMac) {
+    mainWindow.removeMenu();
+  }
 
   const devServerUrl = process.env.VITE_DEV_SERVER_URL;
   if (!devServerUrl) {
@@ -59,6 +65,10 @@ async function createMainWindow(): Promise<void> {
   mainWindow.on('closed', () => {
     mainWindow = null;
   });
+}
+
+if (process.platform === 'win32') {
+  app.setAppUserModelId('com.fxhistory.app');
 }
 
 app.whenReady().then(() => {

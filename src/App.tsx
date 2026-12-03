@@ -263,8 +263,8 @@ export function App() {
       <div className="min-h-screen bg-[var(--bg-ground)] text-[var(--ink-primary)] flex flex-col">
         <header
           className={cn(
-            'app-drag bg-[var(--bg-enamel)] text-[var(--ink-on-enamel)] px-4 sm:px-6 pb-5 transition-colors',
-            isMacDesktop ? 'pt-9' : 'pt-5',
+            'bg-[var(--bg-enamel)] text-[var(--ink-on-enamel)] px-4 sm:px-6 pb-5 transition-colors',
+            isMacDesktop ? 'app-drag pt-9' : 'pt-5',
           )}
         >
           <div className="mx-auto max-w-[560px]">

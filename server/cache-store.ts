@@ -70,7 +70,17 @@ export class CacheStore {
       const payload = JSON.stringify(Object.fromEntries(this.entries.entries()));
       const tempPath = `${targetPath}.${process.pid}.tmp`;
       await fs.writeFile(tempPath, payload, 'utf8');
-      await fs.rename(tempPath, targetPath);
+      try {
+        await fs.rename(tempPath, targetPath);
+      } catch (err) {
+        const code = (err as NodeJS.ErrnoException).code;
+        if (code === 'EPERM' || code === 'EACCES' || code === 'EBUSY') {
+          await fs.writeFile(targetPath, payload, 'utf8');
+          await fs.unlink(tempPath).catch(() => {});
+        } else {
+          throw err;
+        }
+      }
     }).catch(() => {
       // Cache persistence is best-effort and never blocks live responses.
     });
