@@ -79,7 +79,9 @@
       "dist-electron/**/*"
     ],
     "asar": true,
+    "afterPack": "build/afterPack.cjs",
     "mac": {
+      "artifactName": "fx-history-${version}-mac-${arch}.${ext}",
       "target": [
         {
           "target": "dir",

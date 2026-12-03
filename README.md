@@ -9,6 +9,9 @@
 实时双向换算 · 1999 年起历史汇率回溯 · 36 国矢量圆形国旗 · 交互式走势刻尺 · 本地缓存离线可读
 
 <p>
+  <a href="https://github.com/kevinqpeng/fx-history/releases/latest">
+    <img src="https://img.shields.io/github/v/release/kevinqpeng/fx-history?style=flat-square&color=965F10&label=Release" alt="Latest Release" />
+  </a>
   <a href="https://github.com/kevinqpeng/fx-history/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-1C3B2F?style=flat-square" alt="MIT License" />
   </a>
@@ -20,10 +23,11 @@
 </p>
 
 <p>
+  <a href="#下载安装">下载安装</a> ·
   <a href="#界面预览">界面预览</a> ·
   <a href="#核心特性">核心特性</a> ·
   <a href="#架构与数据源">架构与数据源</a> ·
-  <a href="#快速开始">快速开始</a> ·
+  <a href="#快速开始">本地开发</a> ·
   <a href="#本地-api-接口">本地 API</a> ·
   <a href="./DESIGN.md">设计系统</a>
 </p>
@@ -35,6 +39,18 @@
 ## 为什么做「汇见」
 
 处理跨境账单、海外订阅、差旅报销或财务对账时，常常需要查某一历史日期的精准中间市场汇率，但浏览器里反复搜索和翻找历史表格既打断思路又依赖网络。「汇见」把**双向金额换算、历史日期回溯、走势刻尺与本地缓存**收束在一个紧凑的桌面窗口中，免 API Key、启动即算、弱网可用。
+
+## 下载安装
+
+前往 [GitHub Releases](https://github.com/kevinqpeng/fx-history/releases/latest) 直接下载最新安装包：
+
+- **macOS (Apple Silicon / M1–M4)**：下载 `fx-history-1.0.0-mac-arm64.dmg`，双击打开并将 `汇见.app` 拖入「应用程序（Applications）」文件夹即可使用（已内嵌 Node.js 后端，无需额外环境）。
+
+> **macOS 首次打开提示说明**：本开源版本采用本地 Ad-Hoc 签名，暂未购买 Apple 开发者公证。如果从浏览器下载后首次打开提示「无法验证开发者」或「已损坏」，在终端执行以下命令清除下载隔离属性即可正常打开：
+>
+> ```bash
+> xattr -cr /Applications/汇见.app
+> ```
 
 ## 界面预览
 
